@@ -1,0 +1,62 @@
+# =============================================================
+# VisionForge CNN CIFAR-10 — Default Configuration
+# =============================================================
+
+# --- Project ---
+project:
+  name: "VisionForge-CNN-CIFAR10"
+  seed: 42
+  output_dir: "outputs"
+
+# --- Data ---
+data:
+  dataset: "cifar10"
+  data_dir: "./data/cifar10"
+  batch_size: 128
+  num_workers: 4
+  val_split: 0.1          # 10% of training data for validation
+  augmentation:
+    random_horizontal_flip: true
+    random_crop: true
+    random_crop_padding: 4
+    random_rotation: 15    # degrees
+
+# --- Model ---
+model:
+  name: "deep_cnn"         # Options: baseline, deep_cnn, resnet18
+  num_classes: 10
+  dropout_rate: 0.3
+
+# --- Training ---
+training:
+  epochs: 100
+  optimizer: "adam"         # Options: adam, sgd
+  learning_rate: 0.001
+  weight_decay: 0.0001
+  momentum: 0.9            # SGD only
+  scheduler: "cosine"      # Options: cosine, step, none
+  step_size: 30            # StepLR only
+  gamma: 0.1               # StepLR only
+  early_stopping:
+    enabled: true
+    patience: 15
+    min_delta: 0.001
+
+# --- Evaluation ---
+evaluation:
+  model_path: "outputs/best_model.pth"
+  generate_plots: true
+  grad_cam: true
+
+# --- CIFAR-10 Classes ---
+classes:
+  - airplane
+  - automobile
+  - bird
+  - cat
+  - deer
+  - dog
+  - frog
+  - horse
+  - ship
+  - truck

@@ -1,0 +1,24 @@
+# Byte-compiled / optimized
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environment
+venv/
+.venv/
+env/
+
+# IDE
+.vscode/
+.idea/
+
+# Data
+data/cifar10/
+
+# Outputs
+outputs/
+*.pth
+
+# OS
+.DS_Store
+Thumbs.db
